@@ -40,7 +40,6 @@ describe('jest-runner-cli as Custom Jest Runner Integration Test', () => {
     });
   });
 
-  // eslint-disable-next-line sonarjs/cognitive-complexity
   describe('running tests with custom runner', () => {
     it('should execute test with custom runner without runTest signature errors', () => {
       // This test will attempt to run Jest with the custom runner configured.
@@ -66,7 +65,7 @@ describe('jest-runner-cli as Custom Jest Runner Integration Test', () => {
         
         // The test should NOT fail with the missing parameter error
         if (errorOutput.includes('Cannot read properties of undefined')) {
-          throw new Error(`Custom runner failed with missing parameter error:\n${errorOutput}`);
+          throw new Error(`Custom runner failed with missing parameter error:\n${errorOutput}`, { cause: error });
         }
         
         // Re-throw if it's a different error (unless tests passed but exit code was non-zero due to test failure)
@@ -76,7 +75,6 @@ describe('jest-runner-cli as Custom Jest Runner Integration Test', () => {
       }
     });
 
-    // eslint-disable-next-line sonarjs/cognitive-complexity
     it('should handle jest-circus runTest with all required parameters', () => {
       // This test verifies that the fix in run.ts correctly provides:
       // 1. testPath
@@ -102,7 +100,8 @@ describe('jest-runner-cli as Custom Jest Runner Integration Test', () => {
         const errorOutput = error instanceof Error ? error.message : String(error);
         if (errorOutput.includes('requireInternalModule')) {
           throw new Error(
-            `jest-circus.runTest is missing environment/runtime parameters:\n${errorOutput}`
+            `jest-circus.runTest is missing environment/runtime parameters:\n${errorOutput}`,
+            { cause: error }
           );
         }
         // If it's a different kind of error, still throw it
@@ -114,7 +113,6 @@ describe('jest-runner-cli as Custom Jest Runner Integration Test', () => {
   });
 
   describe('error handling for missing environment/runtime', () => {
-    // eslint-disable-next-line sonarjs/cognitive-complexity
     it('should not throw "Cannot read properties of undefined" errors', () => {
       const testCommand = `npx jest --config "${configWithRunner}" --no-coverage 2>&1`;
       

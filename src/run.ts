@@ -10,7 +10,6 @@ import type { TestResult } from '@jest/test-result';
  * @param {Config.ProjectConfig} options.config - Jest project configuration
  * @returns {Promise<TestResult>} Test result from running the test
  */
-// eslint-disable-next-line sonarjs/cognitive-complexity
 export default async function run(options: {
   testPath: string;
   globalConfig: Config.GlobalConfig;

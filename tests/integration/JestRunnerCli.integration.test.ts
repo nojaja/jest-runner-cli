@@ -1,7 +1,7 @@
 import path from 'path';
 import fs from 'fs';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const bundleIndex = require(path.resolve(__dirname, '../../dist/index.js'));
 const JestRunnerCli = bundleIndex.default;
 
@@ -25,7 +25,7 @@ describe('JestRunnerCli Default Export Integration Test (Bundled)', () => {
   describe('CommonJS/ESM interop validation', () => {
     it('should not throw TypeError when loading default export', () => {
       expect(() => {
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
         require(path.resolve(__dirname, '../../dist/index.js'));
       }).not.toThrow();
     });
@@ -38,14 +38,14 @@ describe('JestRunnerCli Default Export Integration Test (Bundled)', () => {
 
   describe('run.js export', () => {
     it('should export run function from dist/run.js', () => {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const runModule = require(path.resolve(__dirname, '../../dist/run.js'));
       expect(runModule.default).toBeDefined();
       expect(typeof runModule.default).toBe('function');
     });
 
     it('run function should have correct create-jest-runner signature (1 options param)', () => {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const runModule = require(path.resolve(__dirname, '../../dist/run.js'));
       const runFunc = runModule.default;
       // create-jest-runner expects run files to accept a single options object parameter
@@ -55,20 +55,20 @@ describe('JestRunnerCli Default Export Integration Test (Bundled)', () => {
 
   describe('module structure validation', () => {
     it('should export from "." entry point', () => {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const mainExport = require(path.resolve(__dirname, '../../dist/index.js'));
       expect(mainExport.default).toBeDefined();
       expect(mainExport.CliRunner).toBeDefined();
     });
 
     it('should export from "./run" entry point', () => {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const runExport = require(path.resolve(__dirname, '../../dist/run.js'));
       expect(runExport.default).toBeDefined();
     });
 
     it('should export from "./CliRunner" entry point', () => {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const cliRunnerExport = require(path.resolve(__dirname, '../../dist/CliRunner.js'));
       expect(cliRunnerExport.CliRunner).toBeDefined();
       expect(typeof cliRunnerExport.CliRunner).toBe('function');

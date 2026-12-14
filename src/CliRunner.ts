@@ -249,7 +249,7 @@ export class CliRunner extends EventEmitter {
       try {
         const obj = JSON.parse(line);
         if (obj) return obj;
-      } catch (_e: unknown) {
+      } catch {
         // 継続して次の行を探す
         continue;
       }
@@ -278,7 +278,7 @@ export class CliRunner extends EventEmitter {
 
     try {
       this.proc.kill('SIGKILL' as NodeJS.Signals);
-    } catch (_e: unknown) {
+    } catch {
       // ignore
     }
     return Promise.resolve();
@@ -395,13 +395,13 @@ export class CliRunner extends EventEmitter {
 
       try {
         this.proc.stdin.end();
-      } catch (_e: unknown) {
+      } catch {
         // ignore
       }
 
       try {
         this.proc.kill('SIGINT' as NodeJS.Signals);
-      } catch (_e: unknown) {
+      } catch {
         // ignore
       }
     });
@@ -417,7 +417,7 @@ export class CliRunner extends EventEmitter {
     if (!this.proc) return;
     try {
       this.proc.kill();
-    } catch (_e: unknown) {
+    } catch {
       // ignore
     }
     this.proc = null;
