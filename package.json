@@ -1,6 +1,6 @@
 {
   "name": "jest-runner-cli",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "description": "Jest custom runner for CLI workflows with a minimal CliRunner helper",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -61,7 +61,7 @@
     "ts-loader": "^9.6.2"
   },
   "overrides": {
-    "glob": "^14.0.6",
+    "glob": "^15.0.20",
     "test-exclude": {
       "minimatch": "^11.0.31"
     }
